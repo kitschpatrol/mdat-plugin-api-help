@@ -57,8 +57,10 @@ export interface Adapter {
 	/** Adapter name. */
 	readonly name: string
 	/** Read a file. */
+	// eslint-disable-next-line ts/method-signature-style -- Fixture exercises method signature rendering
 	read(path: string): Promise<string>
 	/** Optionally write a file. */
+	// eslint-disable-next-line ts/method-signature-style -- Fixture exercises optional method signature rendering
 	write?(path: string, content: string): Promise<void>
 }
 
