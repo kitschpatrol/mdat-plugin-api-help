@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
+
+## [0.3.3] - 2026-12-02
+
+### Documentation
+
+- Update the README’s contribution guidance to link to chagent and the changelog, and remove the separate mention of AI-generated pull requests.
+
+### Maintenance
+
+- Raise the declared lognow runtime requirement from `^0.8.7` to `^0.8.9`.
+- Add a project changelog, automate updates with chagent during version bumps, and upgrade the GitHub Action that extracts release notes from the changelog.
+- Refresh development dependencies and pnpm, including shared-config, mdat, chagent, tsdown, and Vitest. Adopt shared lint defaults and preserve TypeDoc method-signature test coverage under the new lint rules.
+- Refresh the GitHub Actions used for CI, repository metadata synchronization, and automated dependency updates.
+
 ## [0.3.2] - 2026-11-01
 
 ### Documentation
@@ -81,3 +96,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [0.3.0]: https://github.com/kitschpatrol/mdat-plugin-api-help/compare/v0.2.0...v0.3.0
 [0.3.1]: https://github.com/kitschpatrol/mdat-plugin-api-help/compare/v0.3.0...v0.3.1
 [0.3.2]: https://github.com/kitschpatrol/mdat-plugin-api-help/compare/v0.3.1...v0.3.2
+[0.3.3]: https://github.com/kitschpatrol/mdat-plugin-api-help/compare/v0.3.2...v0.3.3
