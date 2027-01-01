@@ -207,8 +207,8 @@ function typeParametersToString(typeParameters: TypeParameterReflection[] | unde
 		: `<${typeParameters.map((parameter) => parameter.name).join(', ')}>`
 }
 
-function parametersToString(parameters: ParameterReflection[] | undefined): string {
-	return (parameters ?? [])
+function parametersToString(parameters: ParameterReflection[] = []): string {
+	return parameters
 		.map((parameter) => {
 			const rest = parameter.flags.isRest ? '...' : ''
 			const optional = parameter.flags.isOptional || parameter.defaultValue !== undefined ? '?' : ''
@@ -341,8 +341,8 @@ function memberToString(member: DeclarationReflection, depth: number): string {
  * Reduce a comment summary to its first paragraph as a single line of Markdown,
  * suitable for a table cell.
  */
-function summaryToText(parts: CommentDisplayPart[] | undefined): string {
-	const text = (parts ?? []).map((part) => partToText(part)).join('')
+function summaryToText(parts: CommentDisplayPart[] = []): string {
+	const text = parts.map((part) => partToText(part)).join('')
 	const firstParagraph = text.trim().split(PARAGRAPH_BREAK_REGEX)[0] ?? ''
 	return escapeTableCell(firstParagraph)
 }

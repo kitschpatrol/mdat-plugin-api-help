@@ -39,12 +39,15 @@ export type Language = 'en' | 'es' | 'fr' | 'ja'
  *
  * @returns A greeting result with the message and metadata
  */
+// Keep the optional parameter: the generated docs under test render `options?`,
+// which a default parameter would change
+// eslint-disable-next-line unicorn/prefer-default-parameters
 export function greet(name: string, options?: GreetingOptions): GreetingResult {
 	const { formal = false, maxLength } = options ?? {}
 	let message = formal ? `Good day, ${name}.` : `Hello, ${name}!`
 
 	if (maxLength !== undefined && message.length > maxLength) {
-		message = message.slice(0, maxLength - 1) + '\u{2026}'
+		message = message.slice(0, maxLength - 1) + '…'
 	}
 
 	return { message, timestamp: new Date() }
@@ -63,7 +66,7 @@ export function translate(greeting: GreetingResult, language: Language): Greetin
 		en: greeting.message,
 		es: greeting.message.replace('Hello', 'Hola'),
 		fr: greeting.message.replace('Hello', 'Bonjour'),
-		ja: greeting.message.replace('Hello', '\u{3053}\u{3093}\u{306B}\u{3061}\u{306F}'),
+		ja: greeting.message.replace('Hello', 'こんにちは'),
 	}
 
 	return {
